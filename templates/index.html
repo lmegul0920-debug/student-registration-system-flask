@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <nav><a href="{{ url_for('home') }}">Register</a><a href="{{ url_for('students_list') }}">Students</a><a href="{{ url_for('about') }}">About</a></nav>
+    <section class="hero">
+      <p class="eyebrow">STUDENT PORTAL</p>
+      <h1>Student Registration</h1>
+      <p>Enter your details below to register for a course.</p>
+      <div class="count">{{ student_count }} student(s) registered</div>
+    </section>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form class="panel" action="{{ url_for('register') }}" method="POST">
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" placeholder="e.g. Asha Kumar" required maxlength="80">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required maxlength="120">
+      <label for="course">Choose a course</label>
+      <select id="course" name="course" required>
+        <option value="">Select a course</option>
+        <option>Python Programming</option>
+        <option>Data Science</option>
+        <option>Web Development</option>
+        <option>Machine Learning</option>
+      </select>
+      <button type="submit">Submit registration</button>
+    </form>
+    <footer>Flask Mini Project · Student Registration System</footer>
+  </main>
+</body>
+</html>
