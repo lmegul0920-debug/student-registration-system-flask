@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About This Project</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <nav><a href="{{ url_for('home') }}">Register</a><a href="{{ url_for('students_list') }}">Students</a><a href="{{ url_for('about') }}">About</a></nav>
+    <section class="hero"><p class="eyebrow">ABOUT</p><h1>Simple. Clear. Useful.</h1>
+      <p>This beginner-friendly web application demonstrates Python Flask routes, HTML forms, GET and POST methods, input validation, and dynamic templates.</p>
+    </section>
+    <section class="panel">
+      <h2>How it works</h2>
+      <ul><li>Open the registration page and enter student details.</li><li>The POST route validates the form and stores valid registrations.</li><li>The Students page displays the submitted records.</li></ul>
+      <p><strong>Note:</strong> This learning project uses temporary in-memory storage. Data is cleared when the application restarts.</p>
+    </section>
+    <footer><a href="{{ url_for('home') }}">Return to registration</a></footer>
+  </main>
+</body>
+</html>
